@@ -1,0 +1,90 @@
+# Fungeball
+
+A two-dimensional "multi-threaded" language based on Befunge-93 implementing a subset of commands from Funge-98 to allow for a similar form of threading to what Funge-98 uses.
+
+Thought up in March 2023, development was stagnant for almost two years and resumed with a fresh start in February 2025 after author discovered that Funge-98 is a lot harder to write an interpreter for in MicroPython-compliant Python than Befunge-93 is.
+
+---
+
+## Instructions:
+
+Fungeball has all of the same commands as Befunge-93, plus these five from Funge-98:
+
+(Technically, '@' is much closer to the Funge-98 version than the Befunge-93 version)
+
+Cmd | Description
+---|---
+n | Clear Stack:
+q | Quit: Pop r then quit the program with a return code of abs(r)%256.
+t | Split: Start a new thread traveling in the direction 180 degrees from current.
+z | No Op: Does Nothing except use up a cycle.
+@ | End Thread: Ends any thread that touches it. If no threads are left, the program quits with a return code of 0.
+
+---
+
+## Examples:
+
+### Hello, World!
+
+This one was used to verify that threading was working:
+
+```
+" ,olleH">:#,_#vt@
+v  "World!"*25n<
+>:#,_@
+```
+
+---
+
+## Implementation Notes:
+
+### Compatibility:
+
+#### Befunge-93:
+
+Fungeball should be able to execute any Befunge-93 program.
+
+#### Funge-98:
+
+Despite sharing some commands with Funge-98, Fungeball programs should not be run in Funge-98 interpreters and vice-versa.
+
+### Threading:
+
+Each child 'thread' starts with a copy of its parent's stack and location, a delta 180 degrees from that of its parent, and has its String Mode flag set to False.
+
+During a 'cycle', each thread completes one 'tick', or command.
+
+The amount of 'ticks' per 'cycle' is the current number of 'threads'.
+
+'Threads' are executed in series, in an unspecified order, so take care to write so that at most one 'thread' is editing the shared playfield, reading shared input, or writing to shared output in a cycle.
+
+### Tick usage:
+
+Spaces, when not in String Mode, are passed over. (i.e. do not count as 'ticks')
+
+Double Quotes, which shift between normal operation and String Mode, take up a 'tick' each in this implementation.
+
+No Ops take up a 'tick' each.
+
+String Mode uses as many 'ticks' as there are chars in the string, plus the two ticks for each double quote.
+
+### Versions
+
+#### GitHub Versions:
+
+Version | Notes
+---|---
+v1.0-beta3 | Fungeball release now bundled with a Befunge-93 interpreter as well, along with example programs I wrote.
+
+#### Pre-GitHub Versions:
+
+Version | Notes
+---|---
+1.0b3 | Fungeball release is now two files: library and wrapper.
+1.0b2 | Stream I/O is implemented better now.
+1.0b1 | String Mode bug fixed.
+1.0b0 | Thought it would work, but not everything has been tested. There was a bug involving an accidental global String Mode.
+
+---
+
+Originally based on the text from the [Fungeball](https://esolangs.org/wiki/Fungeball) article from [Esolang Wiki](https://esolangs.org/) that I wrote.
