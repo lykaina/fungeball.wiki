@@ -1,4 +1,6 @@
-Text from my page at https://esolangs.org/wiki/Fungeball as of Feb 2 2025 @ 15:26 EST:
+Based on the text from my page at https://esolangs.org/wiki/Fungeball from Feb 2 2025 @ 15:26 EST:
+
+=Fungeball=
 
 A two-dimensional "multi-threaded" language based on Befunge-93 implementing a subset of commands from Funge-98 to allow for a similar form of threading to what Funge-98 uses.
 
