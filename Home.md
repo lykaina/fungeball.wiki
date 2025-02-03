@@ -38,12 +38,8 @@ v  "World!"*25n<
 This one and equivalents are the fastest possible where the threads split after 'cycle' 2 and still provide the correct output: (Timing is hard when 'multi-threading'...)
 
 ```
-#vt" ,olleH">:#,_@ 
- >zzzzzzzzzzzzzzzv
-vzzzzzzzzzzzzzzzz<
->zzzzzzzzzzzzzv
-v"World!"*52zz<
->:#,_@
+#vt" ,olleH">:#,_@
+ >zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz25*"!dlroW">:#,_@
 ```
 
 ---
@@ -86,6 +82,7 @@ String Mode uses as many 'ticks' as there are chars in the string, plus the two 
 
 Version | Notes
 ---|---
+v1.0-beta4 | Fixed an unusual bug in Fungeball's implementation that caused shared stacks between 'threads'.
 v1.0-beta3 | Fungeball release now bundled with a Befunge-93 interpreter as well, along with example programs I wrote.
 
 #### Pre-GitHub Versions:
