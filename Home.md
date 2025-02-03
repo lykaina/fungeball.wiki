@@ -34,6 +34,18 @@ v  "World!"*25n<
 >:#,_@
 ```
 
+
+This one and equivalents are the fastest possible where the threads split after 'cycle' 2 and still provide the correct output: (Timing is hard when 'multi-threading'...)
+
+```
+#vt" ,olleH">:#,_@ 
+ >zzzzzzzzzzzzzzzv
+vzzzzzzzzzzzzzzzz<
+>zzzzzzzzzzzzzv
+v"World!"*52zz<
+>:#,_@
+```
+
 ---
 
 ## Implementation Notes:
