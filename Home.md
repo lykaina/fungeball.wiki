@@ -8,15 +8,21 @@ Thought up in March 2023, development was stagnant for almost two years and resu
 
 ## Instructions:
 
-Fungeball has all of the same commands as Befunge-93, plus these eight:
+Fungeball has all of the same commands as Befunge-93, plus these fourteen:
 
 (Technically, '@' is much closer to the Funge-98 version than the Befunge-93 version, so it is on the list.)
 
 Cmd | Description
 ---|---
-i | Push to Common Stack: Pop a from thread stack and then Push a to common stack.
+a | Push decimal value 10 to thread stack.
+b | Push decimal value 11 to thread stack.
+c | Push decimal value 12 to thread stack.
+d | Push decimal value 13 to thread stack.
+e | Push decimal value 14 to thread stack.
+f | Push decimal value 15 to thread stack.
+i | Push to Common Stack: Pop b,a from thread stack and then Push a to common stack b%16.
 n | Clear Stack:
-o | Pop from Common Stack: Pop a from common stack and then Push a to thread stack.
+o | Pop from Common Stack: Pop b from thread stack, Pop a from common stack b%16, and then Push a to thread stack.
 q | Quit: Pop r then quit the program with a return code of abs(r)%256.
 t | Split: Start a new thread traveling in the direction 180 degrees from current.
 w | Wait: Force thread to Do Nothing, not even move, until there are no other threads.
@@ -52,11 +58,11 @@ This one is almost the same as above, but uses a single 'w' instead of a bunch o
  >w25*"!dlroW">:#,_@
 ```
 
-This one uses the common stack as a temporary space before outputting:
+This one uses the first common stack as a temporary space before outputting, and uses an 'a' instead of '25*':
 
 ```
-#vt"Hello, World!"25*>:#i_@
- >w>o# :#,_@
+#vt"Hello, World!"a>:#i #0_@
+ >w>0# o# :#,_@
 ```
 
 ---
@@ -75,7 +81,7 @@ Despite sharing some commands with Funge-98, Fungeball programs should not be ru
 
 ### Threading:
 
-Each child 'thread' starts with a copy of its parent's stack and location, a delta 180 degrees from that of its parent, and has its String Mode flag set to False.
+Each child 'thread' starts with a copy of its parent's stack and location, a delta 180 degrees from that of its parent, and has its String Mode and Wait Mode flags set to False.
 
 During a 'cycle', each thread completes one 'tick', or command.
 
@@ -99,6 +105,7 @@ String Mode uses as many 'ticks' as there are chars in the string, plus the two 
 
 Version | Notes
 ---|---
+v1.0-beta5a | Adds 'a' - 'f', fixes 'i' and 'o' to provide for 16 common stacks.
 v1.0-beta5 | Adds 'i', 'o', 'w', and a separate common stack.
 v1.0-beta4 | Fixed an unusual bug in Fungeball's implementation that caused shared stacks between 'threads'.
 v1.0-beta3 | Fungeball release now bundled with a Befunge-93 interpreter as well, along with example programs I wrote.
