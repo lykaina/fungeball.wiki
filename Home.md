@@ -95,6 +95,12 @@ The amount of 'ticks' per 'cycle' is the current number of 'threads'.
 
 'Threads' are executed in series, in an unspecified order, so take care to write so that at most one 'thread' is editing the shared playfield, reading shared input, or writing to shared output in a cycle.
 
+### Common Stacks:
+
+While each 'thread' has its own stack, there are also 16 common stacks, intended as a way for communications between 'threads' to occur.
+
+A common stack can also be used for other things, such as an output buffer.
+
 ### Tick usage:
 
 Spaces, when not in String Mode, are passed over. (i.e. do not count as 'ticks')
