@@ -65,6 +65,12 @@ This one uses the first common stack as a temporary space before outputting, and
  >w>0# o# :#,_@
 ```
 
+Same as above, but a single 'thread':
+
+```
+"Hello, World!"a>:#i #0_>0# o# :#,_@
+```
+
 ---
 
 ## Implementation Notes:
