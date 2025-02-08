@@ -8,15 +8,18 @@ Thought up in March 2023, development was stagnant for almost two years and resu
 
 ## Instructions:
 
-Fungeball has all of the same commands as Befunge-93, plus these five from Funge-98:
+Fungeball has all of the same commands as Befunge-93, plus these eight:
 
-(Technically, '@' is much closer to the Funge-98 version than the Befunge-93 version)
+(Technically, '@' is much closer to the Funge-98 version than the Befunge-93 version, so it is on the list.)
 
 Cmd | Description
 ---|---
+i | Push to Common Stack: Pop a from thread stack and then Push a to common stack.
 n | Clear Stack:
+o | Pop from Common Stack: Pop a from common stack and then Push a to thread stack.
 q | Quit: Pop r then quit the program with a return code of abs(r)%256.
 t | Split: Start a new thread traveling in the direction 180 degrees from current.
+w | Wait: Force thread to Do Nothing, not even move, until there are no other threads.
 z | No Op: Does Nothing except use up a cycle.
 @ | End Thread: Ends any thread that touches it. If no threads are left, the program quits with a return code of 0.
 
@@ -40,6 +43,20 @@ This one and equivalents are the fastest possible where the threads split after 
 ```
 #vt" ,olleH">:#,_@
  >zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz25*"!dlroW">:#,_@
+```
+
+This one is almost the same as above, but uses a single 'w' instead of a bunch of 'z's:
+
+```
+#vt" ,olleH">:#,_@
+ >w25*"!dlroW">:#,_@
+```
+
+This one uses the common stack as a temporary space before outputting:
+
+```
+#vt"Hello, World!"25*>:#i_@
+ >w>o# :#,_@
 ```
 
 ---
@@ -82,6 +99,7 @@ String Mode uses as many 'ticks' as there are chars in the string, plus the two 
 
 Version | Notes
 ---|---
+v1.0-beta5 | Adds 'i', 'o', 'w', and a separate common stack.
 v1.0-beta4 | Fixed an unusual bug in Fungeball's implementation that caused shared stacks between 'threads'.
 v1.0-beta3 | Fungeball release now bundled with a Befunge-93 interpreter as well, along with example programs I wrote.
 
