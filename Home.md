@@ -25,7 +25,7 @@ e | Push decimal value 14 to thread stack.
 f | Push decimal value 15 to thread stack.
 h | Hex: Pop b,a from thread stack and Push a*16+\(b%16\) to thread stack.
 i | Push to Common Stack: Pop b,a from thread stack and then Push a to common stack b%16.
-j | Jump: \(Experimental\) Pop y,x,d, move to location x,y on playfield, use d as delta in format deg/90.
+j | Jump: Pop y,x,d, move to location x,y on playfield, use d as delta in format deg/90.
 k | Keep At: Pop a, Do Nothing, not even move, until there are no 'threads' with label value a.
 l | Label: Pop a, \(Re-\)Label 'thread' with value a.
 m | Clear a Common Stack: Pop a, Clear Common Stack \(a%16\).
