@@ -12,8 +12,11 @@ Fungeball has all of the same commands as Befunge-93, plus these:
 
 (Technically, '@' is much closer to the Funge-98 version than the Befunge-93 version, so it is on the list.)
 
+Note: Anything described as "Experimental Command" has not yet been debugged and should be avoided until documentation is added.
+
 Cmd | Description
 ---|---
+@ | End Thread: Ends any thread that touches it. If no threads are left, the program quits with a return code of 0.
 a | Push decimal value 10 to thread stack.
 b | Push decimal value 11 to thread stack.
 c | Push decimal value 12 to thread stack.
@@ -22,16 +25,21 @@ e | Push decimal value 14 to thread stack.
 f | Push decimal value 15 to thread stack.
 h | Hex: Pop b,a from thread stack and Push a*16+(b%16) to thread stack.
 i | Push to Common Stack: Pop b,a from thread stack and then Push a to common stack b%16.
+j | Jump: Experimental Command
 k | Keep At: Pop a, Do Nothing, not even move, until there are no 'threads' with label value a.
 l | Label: Pop a, (Re-)Label 'thread' with value a.
+m | Clear a Common Stack: Experimental Command
 n | Clear Stack:
 o | Pop from Common Stack: Pop b from thread stack, Pop a from common stack b%16, and then Push a to thread stack.
 q | Quit: Pop r then quit the program with a return code of abs(r)%256.
+r | Reverse: Experimental Command
+s | Load Grid and Restart: Experimental Command
 t | Split: Start a new thread traveling in the direction 180 degrees from current.
+u | Get Delta: Experimental Command
 w | Wait: Pop a, Do Nothing, not even move, until there are at most (a+1) threads.
 x | Hex with 8-bit output: Pop b,a from thread stack and Push (a%16)*16+(b%16) to thread stack.
+y | Set Delta: Experimental Command
 z | No Op: Does Nothing except use up a cycle.
-@ | End Thread: Ends any thread that touches it. If no threads are left, the program quits with a return code of 0.
 
 ---
 
@@ -73,6 +81,13 @@ Same as above, but a single 'thread':
 
 ```
 "Hello, World!"a>:#i #0_>0# o# :#,_@
+```
+
+Test of 'k' and 'l':
+
+```
+#vt1l"Hello, World!"a>:#i #0_@
+ >1k>0# o# :#,_@
 ```
 
 ---
@@ -121,6 +136,7 @@ String Mode uses as many 'ticks' as there are chars in the string, plus the two 
 
 Version | Notes
 ---|---
+v1.0-beta7 | Fixes bug in 'k', adds 'j', 'm', 'r', 's', 'u', and 'y', and changes default playfield size from 80x25 to 128x32.
 v1.0-beta6 | Adds 'h','k','l', and 'x', and changes 'w' slightly.
 v1.0-beta5a | Adds 'a' - 'f', fixes 'i' and 'o' to provide for 16 common stacks.
 v1.0-beta5 | Adds 'i', 'o', 'w', and a separate common stack.
