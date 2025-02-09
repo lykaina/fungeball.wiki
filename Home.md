@@ -12,7 +12,7 @@ Fungeball has all of the same commands as Befunge-93, plus these:
 
 (Technically, '@' is much closer to the Funge-98 version than the Befunge-93 version, so it is on the list.)
 
-Note: Anything described as "Experimental Command" has not yet been debugged and should be avoided until documentation is added.
+Note: Anything described as \(Experimental\) has not yet been debugged and should be avoided until no longer marked as experimental.
 
 Cmd | Description
 ---|---
@@ -23,22 +23,22 @@ c | Push decimal value 12 to thread stack.
 d | Push decimal value 13 to thread stack.
 e | Push decimal value 14 to thread stack.
 f | Push decimal value 15 to thread stack.
-h | Hex: Pop b,a from thread stack and Push a*16+(b%16) to thread stack.
+h | Hex: Pop b,a from thread stack and Push a*16+\(b%16\) to thread stack.
 i | Push to Common Stack: Pop b,a from thread stack and then Push a to common stack b%16.
-j | Jump: Experimental Command
+j | Jump: \(Experimental\) Pop y,x,d, move to location x,y on playfield, use d as delta in format deg/90.
 k | Keep At: Pop a, Do Nothing, not even move, until there are no 'threads' with label value a.
-l | Label: Pop a, (Re-)Label 'thread' with value a.
-m | Clear a Common Stack: Experimental Command
-n | Clear Stack:
+l | Label: Pop a, \(Re-\)Label 'thread' with value a.
+m | Clear a Common Stack: Pop a, Clear Common Stack \(a%16\).
+n | Clear Stack: Clears thread stack.
 o | Pop from Common Stack: Pop b from thread stack, Pop a from common stack b%16, and then Push a to thread stack.
-q | Quit: Pop r then quit the program with a return code of abs(r)%256.
-r | Reverse: Experimental Command
-s | Load Grid and Restart: Experimental Command
+q | Quit: Pop r then quit the program with a return code of abs\(r\)%256.
+r | Reverse: Reverses Delta \(180 degree turn\).
+s | Load Grid and Restart: \(Experimental\) Read xmax*ymax bytes from input and store to playfield, and reinitialize program.
 t | Split: Start a new thread traveling in the direction 180 degrees from current.
-u | Get Delta: Experimental Command
-w | Wait: Pop a, Do Nothing, not even move, until there are at most (a+1) threads.
-x | Hex with 8-bit output: Pop b,a from thread stack and Push (a%16)*16+(b%16) to thread stack.
-y | Set Delta: Experimental Command
+u | Get Delta: Push delta to thread stack in format deg/90.
+w | Wait: Pop a, Do Nothing, not even move, until there are at most \(a+1\) threads.
+x | Hex with 8-bit output: Pop b,a from thread stack and Push \(a%16\)*16+\(b%16\) to thread stack.
+y | Set Delta: Pop a, set delta to a in format deg/90.
 z | No Op: Does Nothing except use up a cycle.
 
 ---
