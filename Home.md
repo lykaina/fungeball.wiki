@@ -8,7 +8,7 @@ Thought up in March 2023, development was stagnant for almost two years and resu
 
 ## Instructions:
 
-Fungeball has all of the same commands as Befunge-93, plus these fourteen:
+Fungeball has all of the same commands as Befunge-93, plus these:
 
 (Technically, '@' is much closer to the Funge-98 version than the Befunge-93 version, so it is on the list.)
 
@@ -20,12 +20,16 @@ c | Push decimal value 12 to thread stack.
 d | Push decimal value 13 to thread stack.
 e | Push decimal value 14 to thread stack.
 f | Push decimal value 15 to thread stack.
+h | Hex: Pop b,a from thread stack and Push a*16+(b%16) to thread stack.
 i | Push to Common Stack: Pop b,a from thread stack and then Push a to common stack b%16.
+k | Keep At: Pop a, Do Nothing, not even move, until there are no 'threads' with label value a.
+l | Label: Pop a, (Re-)Label 'thread' with value a.
 n | Clear Stack:
 o | Pop from Common Stack: Pop b from thread stack, Pop a from common stack b%16, and then Push a to thread stack.
 q | Quit: Pop r then quit the program with a return code of abs(r)%256.
 t | Split: Start a new thread traveling in the direction 180 degrees from current.
-w | Wait: Force thread to Do Nothing, not even move, until there are no other threads.
+w | Wait: Pop a, Do Nothing, not even move, until there are at most (a+1) threads.
+x | Hex with 8-bit output: Pop b,a from thread stack and Push (a%16)*16+(b%16) to thread stack.
 z | No Op: Does Nothing except use up a cycle.
 @ | End Thread: Ends any thread that touches it. If no threads are left, the program quits with a return code of 0.
 
@@ -51,18 +55,18 @@ This one and equivalents are the fastest possible where the threads split after 
  >zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz25*"!dlroW">:#,_@
 ```
 
-This one is almost the same as above, but uses a single 'w' instead of a bunch of 'z's:
+This one is almost the same as above, but uses a '0w' instead of a bunch of 'z's:
 
 ```
 #vt" ,olleH">:#,_@
- >w25*"!dlroW">:#,_@
+ >0w25*"!dlroW">:#,_@
 ```
 
 This one uses the first common stack as a temporary space before outputting, and uses an 'a' instead of '25*':
 
 ```
 #vt"Hello, World!"a>:#i #0_@
- >w>0# o# :#,_@
+ >0w>0# o# :#,_@
 ```
 
 Same as above, but a single 'thread':
@@ -117,6 +121,7 @@ String Mode uses as many 'ticks' as there are chars in the string, plus the two 
 
 Version | Notes
 ---|---
+v1.0-beta6 | Adds 'h','k','l', and 'x', and changes 'w' slightly.
 v1.0-beta5a | Adds 'a' - 'f', fixes 'i' and 'o' to provide for 16 common stacks.
 v1.0-beta5 | Adds 'i', 'o', 'w', and a separate common stack.
 v1.0-beta4 | Fixed an unusual bug in Fungeball's implementation that caused shared stacks between 'threads'.
